@@ -1,5 +1,3 @@
-Written against the unreleased `main` branch.
-
 The plugin registers one ACF field type. This page lists its settings, what it stores, what it loads in the editor, and what it requires.
 
 ## The field type

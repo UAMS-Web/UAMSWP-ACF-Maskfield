@@ -1,5 +1,3 @@
-Written against the unreleased `main` branch.
-
 At the end of this page a field group has a phone number field that only accepts digits in the `(999) 999-9999` shape, and the editor shows the mask as you type.
 
 You need WordPress 6.8 or later, Advanced Custom Fields 5 or later, and this plugin installed and active: see [Installation (README)](https://github.com/UAMS-Web/UAMSWP-ACF-Maskfield#installation).

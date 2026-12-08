@@ -1,5 +1,3 @@
-Written against the unreleased `main` branch.
-
 One entry per symptom, as you meet it: the behavior, its cause, and the fix.
 
 - [The field accepts nothing, or only odd characters](#the-field-accepts-nothing-or-only-odd-characters)
