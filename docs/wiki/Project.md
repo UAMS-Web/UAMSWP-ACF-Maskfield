@@ -1,5 +1,3 @@
-Written against the unreleased `main` branch.
-
 The plugin is developed by UAMS Web Services in [UAMS-Web/UAMSWP-ACF-Maskfield](https://github.com/UAMS-Web/UAMSWP-ACF-Maskfield). It is based on [acf-maskfield](https://github.com/aluckyar/acf-maskfield) by Alejandro Lucena Archilla, released under the MIT License; the README's [License](https://github.com/UAMS-Web/UAMSWP-ACF-Maskfield#license) section has the details.
 
 ## Reporting a problem

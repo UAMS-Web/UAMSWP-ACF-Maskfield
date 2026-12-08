@@ -1,5 +1,3 @@
-Written against the unreleased `main` branch.
-
 The **Input Mask** setting is handed to Inputmask exactly as you type it, as the single argument of `.inputmask()`. Inputmask reads that text as a mask, or as the name of one of its built-in aliases. This page covers the mask characters you will use most; the [Inputmask documentation](https://github.com/RobinHerbots/Inputmask#readme) has the full syntax. The plugin ships Inputmask 5.0.8-beta.73.
 
 ## The mask characters
