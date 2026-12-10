@@ -1,0 +1,36 @@
+name: CodeQL
+
+# Calls the shared CodeQL workflow in UAMS-Web/uams-ci-workflows so the vendored input mask
+# library can be left out of the analysis, which CodeQL default setup cannot do.
+#
+# - `uses:` names a release tag, never a branch, so a change to the shared workflow reaches
+#   this plugin only when the tag here moves.
+# - The languages are the shared workflow's default, the set default setup scanned:
+#   `actions`, `javascript-typescript` and `python`.
+# - Only `assets/vendor/inputmask` is left out. First-party JavaScript under `assets/` is
+#   still scanned.
+# - GitHub refuses results from this workflow while default setup is on. Turning default
+#   setup off is a repository setting and is left to the repository owner.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Mondays at 07:30 UTC.
+  schedule:
+    - cron: '30 7 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  # The called jobs report as `codeql / Analyze (<language>)`.
+  codeql:
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/codeql.yml@v0.28.1
+    with:
+      paths-ignore: |
+        assets/vendor/inputmask/**
