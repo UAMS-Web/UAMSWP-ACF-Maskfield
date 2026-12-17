@@ -76,7 +76,7 @@ it('adds an input mask setting to the field editor', function (): void {
         ->once()
         ->with($field, [
             'label' => 'acf-maskfield|Input Mask',
-            'instructions' => "acf-maskfield|Enter the mask by itself, with no quotes. Example: 99-9999999. How to write one: https://github.com/UAMS-Web/UAMSWP-ACF-Maskfield/wiki/Writing-a-mask",
+            'instructions' => 'acf-maskfield|Enter the mask by itself, with no quotes. Example: 99-9999999. How to write one: https://github.com/UAMS-Web/UAMSWP-ACF-Maskfield/wiki/Writing-a-mask',
             'type' => 'text',
             'name' => 'input_mask',
         ]);
