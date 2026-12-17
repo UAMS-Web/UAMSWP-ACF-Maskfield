@@ -12,6 +12,9 @@ name: CI
 #   `mutate-paths`; a manual or scheduled run mutates everything `composer mutate` covers.
 # - `download-archive` is on: `.gitattributes` holds the keep-list, and the job fails a pull
 #   request that would put anything but what the plugin runs into the GitHub download.
+# - `phpcs` is on: `composer test:phpcs` runs the WordPressCS security sniffs in
+#   `phpcs.xml.dist` (escaping, nonces, input handling, prepared SQL) and no formatting sniffs,
+#   which are Pint's.
 
 on:
   pull_request:
@@ -53,6 +56,7 @@ jobs:
       floor-lint: true
       floor-lint-php: '8.2'
       floor-lint-command: git ls-files -z -- '*.php' ':!tests/**' | xargs -0 -n1 php -l
+      phpcs: true
       pest-command: composer test:unit
 
   # The one check a ruleset requires from this workflow. Keep `needs:` naming the call;
