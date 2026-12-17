@@ -76,12 +76,27 @@ it('adds an input mask setting to the field editor', function (): void {
         ->once()
         ->with($field, [
             'label' => 'acf-maskfield|Input Mask',
-            'instructions' => "acf-maskfield|Add the input Mask. Example: 'mask': '99-9999999'. More info in https://github.com/RobinHerbots/Inputmask",
+            'instructions' => "acf-maskfield|Enter the mask by itself, with no quotes. Example: 99-9999999. How to write one: https://github.com/UAMS-Web/UAMSWP-ACF-Maskfield/wiki/Writing-a-mask",
             'type' => 'text',
             'name' => 'input_mask',
         ]);
 
     makeField()->render_field_settings($field);
+});
+
+it('shows an example mask that works when entered as written', function (): void {
+    $instructions = '';
+    when('acf_render_field_setting')->alias(function (array $field, array $setting) use (&$instructions): void {
+        $instructions = $setting['instructions'];
+    });
+
+    makeField()->render_field_settings(['type' => 'maskfield']);
+
+    // The setting reaches Inputmask unchanged, so the example must be the mask alone: no
+    // quotes, no `'mask':` prefix (#74).
+    expect($instructions)->toMatch('/Example: 99-9999999\. /')
+        ->and($instructions)->not->toContain("'")
+        ->and($instructions)->not->toContain('mask:');
 });
 
 it('renders a required text input carrying the mask', function (): void {
