@@ -39,12 +39,14 @@
         "pint": "pint",
         "test:pint": "pint --test",
         "test:phpcs": "phpcs",
-        "mutate": "pest tests/Unit/PluginTest.php tests/Unit/FieldTest.php tests/Unit/FieldFileLoadTest.php --mutate --path=fields,uamswp-acf-maskfield.php"
+        "mutate": "pest tests/Unit/PluginTest.php tests/Unit/FieldTest.php tests/Unit/FieldFileLoadTest.php --mutate --path=fields,uamswp-acf-maskfield.php",
+        "test:mutation-instrument": "php .claude/skills/pcov-setup/scripts/check-mutation-instrument.php --arg=tests/Unit/PluginTest.php --arg=tests/Unit/FieldTest.php --arg=tests/Unit/FieldFileLoadTest.php"
     },
     "scripts-descriptions": {
         "test": "Run the test suite.",
         "test:unit": "Run the Pest suite that needs no WordPress and no database.",
         "mutate": "Run the mutation pass over the plugin and field class.",
-        "test:phpcs": "Run the WordPress security sniffs (phpcs.xml.dist)."
+        "test:phpcs": "Run the WordPress security sniffs (phpcs.xml.dist).",
+        "test:mutation-instrument": "Show that a mutant child launches and reaches the tests composer mutate names (Patchwork cannot run a bare directory scan under the mutation stream wrapper)."
     }
 }
