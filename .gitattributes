@@ -1,5 +1,5 @@
 # Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
 
 # The GitHub download holds only what the plugin runs (the keep-list from the
 # `keep-the-download-to-what-runs` rule). The first two lines leave out every top-level
