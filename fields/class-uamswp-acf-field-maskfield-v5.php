@@ -103,7 +103,7 @@ if (! class_exists('uamswp_acf_field_maskfield')) {
 
             acf_render_field_setting($field, [
                 'label' => __('Input Mask', 'acf-maskfield'),
-                'instructions' => __("Add the input Mask. Example: 'mask': '99-9999999'. More info in https://github.com/RobinHerbots/Inputmask", 'acf-maskfield'),
+                'instructions' => __('Enter the mask by itself, with no quotes. Example: 99-9999999. How to write one: https://github.com/UAMS-Web/UAMSWP-ACF-Maskfield/wiki/Writing-a-mask', 'acf-maskfield'),
                 'type' => 'text',
                 'name' => 'input_mask',
             ]);
